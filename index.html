@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHFEST — Enter The Next Dimension</title>
+    <meta name="description" content="Experience TECHFEST in 3D — A futuristic interactive digital world exploring AI, Robotics, Gaming, and Future Computing.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js & GSAP CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- WebGL Canvas Container -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- UI Overlay Layer -->
+    <div class="ui-layer">
+        
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <span class="brand-icon">❖</span>
+                <span class="brand-title">TECHFEST</span>
+                <span class="brand-badge">3D WORLD</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active" data-zone="0">ARRIVAL</a>
+                <a href="#innovation" class="nav-link" data-zone="1">INNOVATION</a>
+                <a href="#creator" class="nav-link" data-zone="2">CREATOR</a>
+                <a href="#gaming" class="nav-link" data-zone="3">GAMING</a>
+                <a href="#future" class="nav-link" data-zone="4">FUTURE</a>
+                <a href="#stage" class="nav-link" data-zone="5">STAGE</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="sound-toggle" class="glass-btn audio-btn" title="Toggle Ambient Audio">
+                    <span class="audio-icon">🔊</span>
+                    <span class="audio-label">AUDIO OFF</span>
+                </button>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span class="status-text">SYSTEM ONLINE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Vertical Scroll Progress Indicator -->
+        <div class="scroll-tracker">
+            <div class="track-line">
+                <div class="track-progress" id="progress-bar"></div>
+            </div>
+            <div class="track-nodes">
+                <div class="node active" data-index="0" title="Hero Arrival">
+                    <span class="node-num">01</span>
+                    <span class="node-label">ARRIVAL</span>
+                </div>
+                <div class="node" data-index="1" title="Innovation Zone">
+                    <span class="node-num">02</span>
+                    <span class="node-label">INNOVATION</span>
+                </div>
+                <div class="node" data-index="2" title="Creator Zone">
+                    <span class="node-num">03</span>
+                    <span class="node-label">CREATOR</span>
+                </div>
+                <div class="node" data-index="3" title="Gaming Zone">
+                    <span class="node-num">04</span>
+                    <span class="node-label">GAMING</span>
+                </div>
+                <div class="node" data-index="4" title="Future Zone">
+                    <span class="node-num">05</span>
+                    <span class="node-label">FUTURE</span>
+                </div>
+                <div class="node" data-index="5" title="Final Stage">
+                    <span class="node-num">06</span>
+                    <span class="node-label">FINAL STAGE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Object Interactive HUD Tooltip -->
+        <div id="hud-tooltip" class="hud-card hidden">
+            <div class="hud-header">
+                <span class="hud-tag">INTERACTIVE NODE</span>
+                <span class="hud-status">ACTIVE</span>
+            </div>
+            <h4 id="hud-title" class="hud-title">Quantum Core</h4>
+            <p id="hud-desc" class="hud-desc">Hovering energy grid processing neural subroutines.</p>
+            <div class="hud-meta">
+                <span id="hud-metric">LATENCY: 0.2ms</span>
+                <span class="hud-action">CLICK TO ENGAGE ⚡</span>
+            </div>
+        </div>
+
+        <!-- Floating Scroll Hint -->
+        <div class="scroll-hint">
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+            <span>SCROLL TO TRAVEL THE 3D DIMENSION</span>
+        </div>
+
+    </div>
+
+    <!-- Scrollable Story Sections Overlay -->
+    <main id="scroll-container">
+        
+        <!-- SECTION 1: HERO ARRIVAL -->
+        <section id="hero" class="story-section" data-zone-index="0">
+            <div class="section-content hero-content">
+                <div class="eyebrow-tag">
+                    <span class="pulse-ring"></span>
+                    <span>TECHFEST 2026 — DIGITAL EXPEDITION</span>
+                </div>
+                <h1 class="glitch-title" data-text="ENTER THE NEXT DIMENSION">
+                    ENTER THE <br><span class="accent-text">NEXT DIMENSION</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Step into an interactive 3D digital realm. Explore futuristic innovation zones, autonomous robotics, quantum computing, and creative digital architecture.
+                </p>
+
+                <div class="hero-actions">
+                    <button id="btn-explore" class="magnetic-btn primary-btn">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">EXPLORE TECHFEST</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <button id="btn-enter" class="magnetic-btn secondary-btn">
+                        <span class="btn-text">ENTER EXPERIENCE</span>
+                        <span class="btn-icon">❖</span>
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">6+</span>
+                        <span class="stat-label">3D DIMENSIONS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">100K+</span>
+                        <span class="stat-label">GLOBAL INNOVATORS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value"> realtime</span>
+                        <span class="stat-label">WEBGL CORE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INNOVATION ZONE -->
+        <section id="innovation" class="story-section" data-zone-index="1">
+            <div class="section-content left-align">
+                <div class="zone-badge">ZONE 02 // INTELLIGENCE</div>
+                <h2 class="section-title">INNOVATION & AI CORE</h2>
+                <p class="section-desc">
+                    Witness the convergence of artificial intelligence, autonomous robotics, and next-generation neural processors shaping modern computation.
+                </p>
+
+                <div class="feature-cards">
+                    <div class="glass-card interactive-card" data-target-node="brain">
+                        <div class="card-icon">🧠</div>
+                        <h3>Neural Networks</h3>
+                        <p>Deep deep-learning architectures visualizing real-time synaptic data routing.</p>
+                        <span class="card-hint">Hover 3D Model ↗</span>
+                    </div>
+                    <div class="glass-card interactive-card" data-target-node="chip">
+                        <div class="card-icon">⚡</div>
+                        <h3>Quantum Processor</h3>
+                        <p>Sub-nanometer silicon architectures executing parallel quantum state matrices.</p>
+                        <span class="card-hint">Hover 3D Model ↗</span>
+                    </div>
+                    <div class="glass-card interactive-card" data-target-node="engineer">
+                        <div class="card-icon">🤖</div>
+                        <h3>Robotics Engineer</h3>
+                        <p>Meet our 3D avatar engineer deploying cybernetic automation systems.</p>
+                        <span class="card-hint">Inspect Avatar ↗</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CREATOR ZONE -->
+        <section id="creator" class="story-section" data-zone-index="2">
+            <div class="section-content right-align">
+                <div class="zone-badge">ZONE 03 // CREATIVITY</div>
+                <h2 class="section-title">DIGITAL CREATOR HUB</h2>
+                <p class="section-desc">
+                    Where technology meets artistic expression. Interactive 3D design, generative shaders, and high-frequency digital asset creation.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="glass-card">
+                        <span class="metric-tag">ART & CODE</span>
+                        <h3>Generative 3D Shapes</h3>
+                        <p>Procedurally generated geometric artifacts responding dynamically to environmental input.</p>
+                    </div>
+                    <div class="glass-card">
+                        <span class="metric-tag">AVATAR</span>
+                        <h3>Tech Creator Avatar</h3>
+                        <p>Stylized 3D creator equipped with audio gear and holographic interaction displays.</p>
+                    </div>
+                </div>
+
+                <div class="interactive-prompt">
+                    <span class="prompt-icon">✨</span>
+                    <span>Click floating 3D geometric prisms to trigger color harmonization</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GAMING ZONE -->
+        <section id="gaming" class="story-section" data-zone-index="3">
+            <div class="section-content left-align">
+                <div class="zone-badge">ZONE 04 // INTERACTIVE</div>
+                <h2 class="section-title">GAMING & CYBERNETICS</h2>
+                <p class="section-desc">
+                    Immerse yourself in ultra-low latency real-time environments, competitive cyber sports, and dark futuristic game mechanics.
+                </p>
+
+                <div class="gaming-stats-row">
+                    <div class="stat-pill">
+                        <span class="pill-title">REFRESH RATE</span>
+                        <span class="pill-value">240 Hz</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="pill-title">LATENCY</span>
+                        <span class="pill-value">&lt; 1 ms</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="pill-title">3D AUDIO</span>
+                        <span class="pill-value">SPATIAL HARMONIC</span>
+                    </div>
+                </div>
+
+                <div class="glass-card highlight-card">
+                    <div class="card-header">
+                        <span class="live-dot"></span>
+                        <span>INTERACTIVE 3D ARCADE CORE</span>
+                    </div>
+                    <p>Hover over the glowing floating Arcade Controller in 3D space to trigger electromagnetic energy pulses!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FUTURE ZONE -->
+        <section id="future" class="story-section" data-zone-index="4">
+            <div class="section-content center-align">
+                <div class="zone-badge">ZONE 05 // HORIZON</div>
+                <h2 class="section-title">THE FUTURE HORIZON</h2>
+                <p class="section-desc">
+                    Look beyond today. High-altitude monolithic architecture, orbital data networks, and infinite technological possibilities.
+                </p>
+
+                <div class="horizon-pills">
+                    <div class="horizon-pill">
+                        <span class="h-icon">🌐</span>
+                        <span>Global Mesh Network</span>
+                    </div>
+                    <div class="horizon-pill">
+                        <span class="h-icon">🛸</span>
+                        <span>Autonomous Tech Exploration</span>
+                    </div>
+                    <div class="horizon-pill">
+                        <span class="h-icon">🔮</span>
+                        <span>Predictive Computation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: FINAL STAGE -->
+        <section id="stage" class="story-section final-section" data-zone-index="5">
+            <div class="section-content stage-content">
+                <div class="stage-emblem">❖</div>
+                <h2 class="stage-brand">TECHFEST 2026</h2>
+                <h1 class="stage-tagline">BUILD WHAT COMES NEXT.</h1>
+                
+                <p class="stage-text">
+                    The future is not something we wait for — it is something we design, code, and construct together. Thank you for exploring the next dimension of technology.
+                </p>
+
+                <div class="stage-actions">
+                    <button id="btn-replay" class="magnetic-btn primary-btn">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">REPLAY EXPERIENCE</span>
+                        <span class="btn-icon">↺</span>
+                    </button>
+                </div>
+
+                <!-- Mandatory Prominent Designer Credit -->
+                <div class="designer-credit-box">
+                    <div class="credit-line"></div>
+                    <div class="credit-badge">
+                        <span class="credit-sparkle">✦</span>
+                        <span class="credit-text">Designed & Created by <strong class="designer-name">Kirti Ganeriwal</strong></span>
+                        <span class="credit-sparkle">✦</span>
+                    </div>
+                    <div class="credit-sub">TECHFEST 3D INTERACTIVE EXPEDITION</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
